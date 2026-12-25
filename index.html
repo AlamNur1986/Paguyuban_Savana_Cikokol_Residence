@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paguyuban Savana Cikokol Residence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            gold: '#F5C518',
+            'gold-hover': '#E0B20D',
+            army: {
+              800: '#3B4D36',
+              900: '#2A3826',
+              950: '#1B2418'
+            },
+            forest: {
+              900: '#16302B',
+              950: '#0D1F1C'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    section[id] { scroll-margin-top: 96px; }
+  </style>
+</head>
+<body class="bg-forest-950 text-white font-sans antialiased overflow-x-hidden">
+
+  <!-- HEADER -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-colors duration-300 bg-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-4 border-b border-white/25">
+      <a href="#beranda" class="flex items-center gap-3 shrink-0">
+        <svg class="w-10 h-9 text-gold shrink-0" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M10 10C10 6.686 12.686 4 16 4C19.314 4 22 6.686 22 10C22 14.5 16 17 16 20C16 23.5 36 18.5 36 26C36 31.5 46 31.5 46 25" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="16" cy="10" r="2.2" fill="currentColor"/>
+          <path d="M52 14C48.134 14 45 17.134 45 21C45 26.25 52 34 52 34C52 34 59 26.25 59 21C59 17.134 55.866 14 52 14Z" stroke="currentColor" stroke-width="3.5"/>
+          <circle cx="52" cy="21" r="2.2" fill="currentColor"/>
+        </svg>
+        <div class="leading-tight">
+          <span class="block text-lg sm:text-xl font-extrabold tracking-tight text-white">Paguyuban</span>
+          <span class="block text-[10px] sm:text-xs uppercase tracking-widest text-white/75">Savana Cikokol Residence</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-4 lg:gap-7 text-xs lg:text-sm font-medium">
+        <a href="#beranda" class="nav-link relative py-2 text-white border-b-2 border-gold -mb-[1px]">Beranda</a>
+        <a href="#tentang" class="nav-link relative py-2 text-white/80 hover:text-white border-b-2 border-transparent -mb-[1px]">Tentang</a>
+        <a href="#program" class="nav-link relative py-2 text-white/80 hover:text-white border-b-2 border-transparent -mb-[1px]">Program</a>
+        <a href="#fasilitas" class="nav-link relative py-2 text-white/80 hover:text-white border-b-2 border-transparent -mb-[1px]">Fasilitas</a>
+        <a href="#galeri" class="nav-link relative py-2 text-white/80 hover:text-white border-b-2 border-transparent -mb-[1px]">Galeri</a>
+        <a href="#berita" class="nav-link relative py-2 text-white/80 hover:text-white border-b-2 border-transparent -mb-[1px]">Berita</a>
+        <a href="#kontak" class="nav-link relative py-2 text-white/80 hover:text-white border-b-2 border-transparent -mb-[1px]">Kontak</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="admin-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gold hover:bg-gold-hover text-forest-950 font-bold text-xs sm:text-sm transition">
+          <i class="fa-solid fa-user-shield"></i>
+          <span id="admin-btn-label">Admin</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" class="md:hidden w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white" aria-label="Buka Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-forest-950/95 backdrop-blur-md border-b border-white/10 px-4 py-4 space-y-2 text-sm">
+      <a href="#beranda" class="block py-2 text-gold font-semibold">Beranda</a>
+      <a href="#tentang" class="block py-2 text-white/80 hover:text-white">Tentang</a>
+      <a href="#program" class="block py-2 text-white/80 hover:text-white">Program</a>
+      <a href="#fasilitas" class="block py-2 text-white/80 hover:text-white">Fasilitas</a>
+      <a href="#galeri" class="block py-2 text-white/80 hover:text-white">Galeri</a>
+      <a href="#berita" class="block py-2 text-white/80 hover:text-white">Berita</a>
+      <a href="#kontak" class="block py-2 text-white/80 hover:text-white">Kontak</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="beranda" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <img
+      id="hero-bg-image"
+      src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=85"
+      onerror="this.src='https://placehold.co/1800x1000/16302B/F5C518?text=Savana+Cikokol+Residence'"
+      alt="Pemandangan Savana Cikokol Residence"
+      class="absolute inset-0 w-full h-full object-cover"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/25"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/35"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-10 py-16">
+      <h1 class="text-4xl sm:text-5xl lg:text-[64px] font-extrabold tracking-tight leading-[1.08] max-w-2xl">
+        <span id="hero-title-line1" class="block text-white">Harmoni Hunian di</span>
+        <span class="block text-white">bersama <span id="hero-title-highlight" class="text-gold">Savana Cikokol</span></span>
+      </h1>
+      <p id="hero-subtitle" class="mt-5 text-sm sm:text-base text-white/85 max-w-lg leading-relaxed">
+        Wadah silaturahmi, keamanan, dan pemberdayaan warga Paguyuban Savana Cikokol Residence yang asri, rukun, dan nyaman.
+      </p>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section id="tentang" class="hidden min-h-[calc(100vh-80px)] pt-28 pb-20 bg-army-900 text-white border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-gold bg-army-950/80 border border-gold/30 px-3 py-1 rounded-full">Tentang Kami</span>
+        <h2 id="about-title" class="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          Bersama Membangun Lingkungan yang Asri &amp; Rukun
+        </h2>
+        <p id="about-desc" class="mt-4 text-white/80 leading-relaxed">
+          Paguyuban Savana Cikokol Residence hadir sebagai jembatan komunikasi antarwarga, pengelola lingkungan, dan pengurus RT/RW.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="p-6 rounded-2xl bg-army-950/75 border border-white/15">
+          <p class="text-3xl font-extrabold text-gold">24/7</p>
+          <p class="text-xs text-white/75 mt-1">Koordinasi Keamanan</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-army-950/75 border border-white/15">
+          <p class="text-3xl font-extrabold text-gold">100%</p>
+          <p class="text-xs text-white/75 mt-1">Gotong Royong Warga</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAM -->
+  <section id="program" class="hidden min-h-[calc(100vh-80px)] pt-28 pb-20 bg-army-950 text-white border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <h2 id="program-heading" class="text-3xl font-extrabold text-white mb-8">Program Unggulan</h2>
+      <div id="program-grid" class="grid md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- FASILITAS -->
+  <section id="fasilitas" class="hidden min-h-[calc(100vh-80px)] pt-28 pb-20 bg-army-900 text-white border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <h2 id="facilities-heading" class="text-3xl font-extrabold text-white mb-8">Fasilitas Kawasan</h2>
+      <div id="facilities-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- GALERI -->
+  <section id="galeri" class="hidden min-h-[calc(100vh-80px)] pt-28 pb-20 bg-army-950 text-white border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <h2 class="text-3xl font-extrabold text-white mb-8">Galeri Lingkungan</h2>
+      <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- BERITA -->
+  <section id="berita" class="hidden min-h-[calc(100vh-80px)] pt-28 pb-20 bg-army-900 text-white border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <h2 class="text-3xl font-extrabold text-white mb-8">Berita &amp; Kegiatan</h2>
+      <div id="news-grid" class="grid md:grid-cols-2 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak" class="hidden min-h-[calc(100vh-80px)] pt-28 pb-20 bg-army-950 text-white border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid lg:grid-cols-2 gap-10 items-start">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-gold">Kontak &amp; Aspirasi</span>
+        <h2 id="contact-heading" class="mt-3 text-3xl sm:text-4xl font-extrabold">Hubungi Paguyuban</h2>
+        <p id="contact-desc" class="mt-3 text-white/75 text-sm sm:text-base leading-relaxed">
+          Kirimkan saran, pertanyaan, atau aspirasi Anda. Pesan akan langsung tersimpan ke <strong>menu pengelola pesan</strong> di Panel Admin.
+        </p>
+        <div class="mt-6 space-y-3 text-sm text-white/85">
+          <p><i class="fa-solid fa-location-dot text-gold mr-2"></i> <span id="contact-address">Savana Cikokol Residence, Kota Tangerang</span></p>
+          <p><i class="fa-solid fa-envelope text-gold mr-2"></i> <span id="contact-email">chalonkbasket@gmail.com</span></p>
+        </div>
+      </div>
+
+      <div class="bg-forest-900/90 border border-white/15 rounded-2xl p-6 sm:p-8">
+        <form id="contact-form" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact-name" class="block text-xs font-semibold text-white/80 mb-1.5">Nama Lengkap</label>
+              <input id="contact-name" name="name" type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-white/40 text-sm focus:outline-none focus:border-gold" />
+            </div>
+            <div>
+              <label for="contact-block" class="block text-xs font-semibold text-white/80 mb-1.5">Blok / No. Rumah</label>
+              <input id="contact-block" name="block" type="text" placeholder="Contoh: A-12" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-white/40 text-sm focus:outline-none focus:border-gold" />
+            </div>
+          </div>
+          <div>
+            <label for="contact-subject" class="block text-xs font-semibold text-white/80 mb-1.5">Topik Pesan</label>
+            <input id="contact-subject" name="subject" type="text" placeholder="Contoh: Usulan lampu taman / Keamanan" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-white/40 text-sm focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label for="contact-message" class="block text-xs font-semibold text-white/80 mb-1.5">Isi Pesan / Aspirasi</label>
+            <textarea id="contact-message" name="message" rows="4" required placeholder="Tuliskan pesan atau aspirasi Anda..." class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-white/40 text-sm focus:outline-none focus:border-gold"></textarea>
+          </div>
+          <div id="form-success" class="hidden text-xs sm:text-sm text-emerald-300 bg-emerald-500/10 border border-emerald-400/30 rounded-xl px-4 py-3">
+            <i class="fa-solid fa-circle-check mr-2"></i> Terima kasih! Pesan Anda telah berhasil masuk ke <strong>menu pengelola pesan</strong> admin.
+          </div>
+          <div id="form-error" class="hidden text-xs sm:text-sm text-red-300 bg-red-500/10 border border-red-400/30 rounded-xl px-4 py-3">
+            <i class="fa-solid fa-circle-exclamation mr-2"></i> Gagal menyimpan pesan. Silakan coba lagi.
+          </div>
+          <button id="contact-submit-btn" type="submit" class="w-full bg-gold hover:bg-gold-hover text-forest-950 font-bold py-3.5 rounded-xl transition shadow-lg shadow-gold/15">
+            <i class="fa-regular fa-paper-plane mr-2"></i> Kirim Pesan Sekarang
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-forest-950 border-t border-white/10 py-8 text-center text-xs text-white/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-center">
+      <p>&copy; <span id="year"></span> Paguyuban Savana Cikokol Residence. Seluruh hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[100] hidden bg-forest-900 text-white border border-gold/50 px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-medium"></div>
+
+  <!-- MODAL LOGIN ADMIN -->
+  <div id="admin-login-modal" class="fixed inset-0 z-[110] hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-slate-900 w-full max-w-md rounded-2xl p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold">Login Admin</h3>
+        <button id="close-login-modal" type="button" class="text-slate-400 hover:text-slate-700 text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="admin-login-form" class="space-y-4">
+        <div>
+          <label for="admin-username" class="block text-xs font-semibold text-slate-700 mb-1">Username</label>
+          <input id="admin-username" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-forest-900" />
+        </div>
+        <div>
+          <label for="admin-password" class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+          <input id="admin-password" type="password" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-forest-900" />
+        </div>
+        <p id="admin-login-error" class="hidden text-xs text-red-600 font-medium">Username atau password salah.</p>
+        <button type="submit" class="w-full bg-forest-950 hover:bg-forest-900 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+          Masuk ke Panel Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PANEL ADMIN -->
+  <div id="admin-panel-modal" class="fixed inset-0 z-[110] hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-slate-900 w-full max-w-3xl max-h-[90vh] rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-forest-900"></i>
+          <h3 class="text-base sm:text-lg font-bold">Panel Admin Editor</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="admin-logout-btn" type="button" class="text-xs font-semibold text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-lg transition">
+            Keluar
+          </button>
+          <button id="close-panel-modal" type="button" class="text-slate-400 hover:text-slate-700 text-lg px-2">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 px-6 pt-3 border-b border-slate-200 bg-white overflow-x-auto">
+        <button type="button" data-admin-tab="messages" class="admin-tab-btn px-3 py-2 text-xs font-semibold border-b-2 border-forest-950 text-forest-950 whitespace-nowrap">
+          Pesan <span id="messages-count-badge" class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-800">0</span>
+        </button>
+        <button type="button" data-admin-tab="content" class="admin-tab-btn px-3 py-2 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+          Beranda &amp; Tentang
+        </button>
+        <button type="button" data-admin-tab="programs" class="admin-tab-btn px-3 py-2 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+          Program
+        </button>
+        <button type="button" data-admin-tab="facilities" class="admin-tab-btn px-3 py-2 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+          Fasilitas
+        </button>
+        <button type="button" data-admin-tab="images" class="admin-tab-btn px-3 py-2 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+          Gambar &amp; Galeri
+        </button>
+        <button type="button" data-admin-tab="activities" class="admin-tab-btn px-3 py-2 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+          Berita
+        </button>
+        <button type="button" data-admin-tab="contact" class="admin-tab-btn px-3 py-2 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+          Kontak
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <!-- TAB PESAN MASUK -->
+        <div id="admin-tab-messages" class="admin-panel-tab space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs text-slate-500">Daftar pesan &amp; aspirasi warga yang masuk ke menu pengelola pesan.</p>
+            <button id="clear-all-messages-btn" type="button" class="text-xs font-semibold text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-lg border border-red-200 transition">
+              Hapus Semua
+            </button>
+          </div>
+          <div id="admin-messages-list" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB UBAH TULISAN -->
+        <form id="admin-content-form" class="admin-panel-tab hidden space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Judul Hero Baris 1</label>
+            <input id="edit-hero-line1" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Judul Hero Highlight</label>
+            <input id="edit-hero-highlight" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Subjudul Hero</label>
+            <textarea id="edit-hero-subtitle" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Judul Tentang</label>
+            <input id="edit-about-title" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi Tentang</label>
+            <textarea id="edit-about-desc" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+          <button type="submit" class="bg-forest-950 hover:bg-forest-900 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition">
+            Simpan Perubahan Tulisan
+          </button>
+        </form>
+
+        <!-- TAB UBAH GAMBAR -->
+        <div id="admin-tab-images" class="admin-panel-tab hidden space-y-6">
+          <form id="admin-hero-image-form" class="space-y-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="text-sm font-bold text-slate-900">Gambar Latar Hero</h4>
+            <input id="edit-hero-image-url" type="url" placeholder="Tempel URL gambar Hero (https://...)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+                <i class="fa-solid fa-upload"></i> Upload File Hero
+                <input id="upload-hero-image" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button type="submit" class="bg-forest-950 hover:bg-forest-900 text-white font-semibold px-4 py-2 rounded-xl text-xs sm:text-sm transition">
+                Simpan Gambar Hero
+              </button>
+            </div>
+          </form>
+
+          <form id="admin-gallery-add-form" class="space-y-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="text-sm font-bold text-slate-900">Tambah Foto Galeri</h4>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <input id="gallery-caption-input" type="text" placeholder="Keterangan foto (opsional)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+              <input id="gallery-url-input" type="url" placeholder="URL foto (https://...)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+                <i class="fa-solid fa-upload"></i> Upload Foto Galeri
+                <input id="upload-gallery-image" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition">
+                Tambah ke Galeri
+              </button>
+            </div>
+          </form>
+
+          <div id="admin-gallery-list" class="grid sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- TAB KEGIATAN / BERITA -->
+        <div id="admin-tab-activities" class="admin-panel-tab hidden space-y-5">
+          <form id="admin-activity-form" class="space-y-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <input id="activity-edit-id" type="hidden" />
+            <div class="flex items-center justify-between">
+              <h4 id="activity-form-title" class="text-sm font-bold text-slate-900">Tambah Kegiatan / Berita</h4>
+              <button id="activity-cancel-edit" type="button" class="hidden text-xs text-slate-500 hover:text-slate-800 underline">Batal Edit</button>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <input id="activity-tag" type="text" required placeholder="Kategori (cth: Pengumuman / Kerja Bakti)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+              <input id="activity-title" type="text" required placeholder="Judul kegiatan / berita" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <textarea id="activity-desc" rows="3" required placeholder="Deskripsi kegiatan..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            <button type="submit" class="bg-forest-950 hover:bg-forest-900 text-white font-semibold px-4 py-2 rounded-xl text-xs sm:text-sm transition">
+              Simpan Kegiatan
+            </button>
+          </form>
+
+          <div id="admin-activities-list" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB PROGRAM -->
+        <div id="admin-tab-programs" class="admin-panel-tab hidden space-y-5">
+          <form id="admin-program-form" class="space-y-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <input id="program-edit-id" type="hidden" />
+            <div class="flex items-center justify-between">
+              <h4 id="program-form-title" class="text-sm font-bold text-slate-900">Tambah / Edit Program</h4>
+              <button id="program-cancel-edit" type="button" class="hidden text-xs text-slate-500 hover:text-slate-800 underline">Batal Edit</button>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <input id="program-icon" type="text" placeholder="Kelas ikon FA (cth: fa-shield-halved)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+              <input id="program-title" type="text" required placeholder="Judul program" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <textarea id="program-desc" rows="2" required placeholder="Deskripsi program..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            <button type="submit" class="bg-forest-950 hover:bg-forest-900 text-white font-semibold px-4 py-2 rounded-xl text-xs sm:text-sm transition">
+              Simpan Program
+            </button>
+          </form>
+          <div id="admin-programs-list" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB FASILITAS -->
+        <div id="admin-tab-facilities" class="admin-panel-tab hidden space-y-5">
+          <form id="admin-facility-form" class="space-y-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <input id="facility-edit-id" type="hidden" />
+            <div class="flex items-center justify-between">
+              <h4 id="facility-form-title" class="text-sm font-bold text-slate-900">Tambah / Edit Fasilitas</h4>
+              <button id="facility-cancel-edit" type="button" class="hidden text-xs text-slate-500 hover:text-slate-800 underline">Batal Edit</button>
+            </div>
+            <input id="facility-title" type="text" required placeholder="Nama fasilitas" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            <textarea id="facility-desc" rows="2" required placeholder="Penjelasan fasilitas..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            <input id="facility-url" type="url" placeholder="URL gambar fasilitas (https://...)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+                <i class="fa-solid fa-upload"></i> Upload Gambar Fasilitas
+                <input id="upload-facility-image" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button type="submit" class="bg-forest-950 hover:bg-forest-900 text-white font-semibold px-4 py-2 rounded-xl text-xs sm:text-sm transition">
+                Simpan Fasilitas
+              </button>
+            </div>
+          </form>
+          <div id="admin-facilities-list" class="grid sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- TAB KONTAK -->
+        <form id="admin-contact-form" class="admin-panel-tab hidden space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Judul Kontak</label>
+            <input id="edit-contact-heading" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi Kontak</label>
+            <textarea id="edit-contact-desc" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat</label>
+            <input id="edit-contact-address" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
+            <input id="edit-contact-email" type="email" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <button type="submit" class="bg-forest-950 hover:bg-forest-900 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition">
+            Simpan Perubahan Kontak
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'savana_cikokol_site_data_v1';
+    const AUTH_KEY = 'savana_cikokol_admin_auth_v1';
+
+    const defaultData = {
+      heroTitleLine1: 'Harmoni Hunian di',
+      heroTitleHighlight: 'Savana Cikokol',
+      heroSubtitle: 'Wadah silaturahmi, keamanan, dan pemberdayaan warga Paguyuban Savana Cikokol Residence.',
+      heroImage: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=85',
+      aboutTitle: 'Bersama Membangun Lingkungan yang Asri & Rukun',
+      aboutDesc: 'Paguyuban Savana Cikokol Residence hadir sebagai jembatan komunikasi antarwarga, pengelola lingkungan, dan pengurus RT/RW.',
+      programs: [
+        { id: 1, icon: 'fa-shield-halved', title: 'Keamanan & Ketertiban', desc: 'Sinergi ronda, CCTV gerbang, dan pendataan tamu secara berkala.' },
+        { id: 2, icon: 'fa-seedling', title: 'Lingkungan Hijau', desc: 'Kerja bakti bulanan, perawatan taman, dan pengelolaan sampah.' },
+        { id: 3, icon: 'fa-people-group', title: 'Sosial & Kemasyarakatan', desc: 'Pengajian, santunan, olahraga bersama, dan perayaan hari besar.' }
+      ],
+      facilities: [
+        { id: 1, title: 'Pos Keamanan Terpadu', desc: 'Penjagaan gerbang utama, pencatatan tamu, dan pemantauan CCTV untuk rasa aman warga.', url: 'https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=800&q=80' },
+        { id: 2, title: 'Taman & Area Bermain', desc: 'Ruang terbuka hijau yang teduh untuk bersantai sore sekaligus area bermain anak.', url: 'https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=800&q=80' },
+        { id: 3, title: 'Jalan Lingkungan Lebar', desc: 'Akses jalan blok yang rapi dan nyaman dilalui kendaraan warga maupun tamu.', url: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80' },
+        { id: 4, title: 'Ruang Komunitas Warga', desc: 'Tempat pertemuan RT/RW, musyawarah paguyuban, serta berbagai kegiatan sosial warga.', url: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80' }
+      ],
+      contactHeading: 'Hubungi Paguyuban',
+      contactDesc: 'Kirimkan saran, pertanyaan, atau aspirasi Anda. Pesan akan langsung tersimpan ke menu pengelola pesan di Panel Admin.',
+      contactAddress: 'Savana Cikokol Residence, Kota Tangerang',
+      contactEmail: 'chalonkbasket@gmail.com',
+      gallery: [
+        { id: 1, caption: 'Kawasan Hunian', url: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=80' },
+        { id: 2, caption: 'Taman Residence', url: 'https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=900&q=80' },
+        { id: 3, caption: 'Kegiatan Warga', url: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80' }
+      ],
+      news: [
+        { id: 1, tag: 'Pengumuman', title: 'Kerja Bakti & Pembersihan Saluran Air', desc: 'Mari bersama menjaga kebersihan lingkungan dan kesiapan drainase menjelang musim hujan.' },
+        { id: 2, tag: 'Silaturahmi', title: 'Rapat Koordinasi Pengurus & Perwakilan Blok', desc: 'Pembahasan program kerja tahunan, keamanan kawasan, serta aspirasi warga.' }
+      ],
+      messages: []
+    };
+
+    function cloneData(obj) {
+      try {
+        if (typeof structuredClone === 'function') return structuredClone(obj);
+      } catch (_) {}
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadSiteData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneData(defaultData);
+        const parsed = JSON.parse(raw);
+        const base = cloneData(defaultData);
+        return {
+          ...base,
+          ...(parsed && typeof parsed === 'object' ? parsed : {}),
+          heroImage: parsed?.heroImage || base.heroImage,
+          programs: Array.isArray(parsed?.programs) && parsed.programs.length ? parsed.programs : base.programs,
+          facilities: Array.isArray(parsed?.facilities) && parsed.facilities.length ? parsed.facilities : base.facilities,
+          gallery: Array.isArray(parsed?.gallery) && parsed.gallery.length ? parsed.gallery : base.gallery,
+          news: Array.isArray(parsed?.news) && parsed.news.length ? parsed.news : base.news,
+          messages: Array.isArray(parsed?.messages) ? parsed.messages : []
+        };
+      } catch (err) {
+        console.error('Gagal memuat data:', err);
+        return cloneData(defaultData);
+      }
+    }
+
+    let siteData = loadSiteData();
+    let pendingGalleryUploadUrl = '';
+    let pendingFacilityUploadUrl = '';
+
+    function saveSiteData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+      } catch (err) {
+        console.error('Gagal menyimpan data:', err);
+        showToast('Penyimpanan penuh (coba gunakan URL gambar atau ukuran file lebih kecil).');
+      }
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = text;
+      toast.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function isAdminLoggedIn() {
+      try {
+        return localStorage.getItem(AUTH_KEY) === 'true';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function updateAdminLabel() {
+      const label = document.getElementById('admin-btn-label');
+      if (label) {
+        label.textContent = isAdminLoggedIn() ? 'Panel Admin' : 'Admin';
+      }
+    }
+
+    function openAdminPanel() {
+      const panel = document.getElementById('admin-panel-modal');
+      if (!panel) return;
+      const e1 = document.getElementById('edit-hero-line1');
+      const e2 = document.getElementById('edit-hero-highlight');
+      const e3 = document.getElementById('edit-hero-subtitle');
+      const e4 = document.getElementById('edit-about-title');
+      const e5 = document.getElementById('edit-about-desc');
+      const heroImgInput = document.getElementById('edit-hero-image-url');
+
+      if (e1) e1.value = siteData.heroTitleLine1 || '';
+      if (e2) e2.value = siteData.heroTitleHighlight || '';
+      if (e3) e3.value = siteData.heroSubtitle || '';
+      if (e4) e4.value = siteData.aboutTitle || '';
+      if (e5) e5.value = siteData.aboutDesc || '';
+      if (heroImgInput) heroImgInput.value = siteData.heroImage || '';
+
+      const ch = document.getElementById('edit-contact-heading');
+      const cd = document.getElementById('edit-contact-desc');
+      const ca = document.getElementById('edit-contact-address');
+      const ce = document.getElementById('edit-contact-email');
+      if (ch) ch.value = siteData.contactHeading || '';
+      if (cd) cd.value = siteData.contactDesc || '';
+      if (ca) ca.value = siteData.contactAddress || '';
+      if (ce) ce.value = siteData.contactEmail || '';
+
+      renderMessagesList();
+      renderAdminProgramsList();
+      renderAdminFacilitiesList();
+      renderAdminGalleryList();
+      renderAdminActivitiesList();
+      panel.classList.remove('hidden');
+    }
+
+    function renderProgramsGrid() {
+      const grid = document.getElementById('program-grid');
+      if (!grid) return;
+      const items = Array.isArray(siteData.programs) ? siteData.programs : [];
+      grid.innerHTML = items.map((item) => `
+        <div class="p-6 rounded-2xl bg-army-900 border border-white/15">
+          <i class="fa-solid ${escapeHtml(item.icon || 'fa-star')} text-2xl text-gold mb-3"></i>
+          <h3 class="font-bold text-lg text-white">${escapeHtml(item.title || '')}</h3>
+          <p class="text-sm text-white/75 mt-2">${escapeHtml(item.desc || '')}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderFacilitiesGrid() {
+      const grid = document.getElementById('facilities-grid');
+      if (!grid) return;
+      const items = Array.isArray(siteData.facilities) ? siteData.facilities : [];
+      grid.innerHTML = items.map((item, idx) => `
+        <article class="rounded-2xl overflow-hidden border border-white/15 bg-army-950/75 flex flex-col">
+          <img
+            src="${escapeHtml(item.url)}"
+            onerror="this.src='https://placehold.co/800x500/2A3826/F5C518?text=Fasilitas+${idx + 1}'"
+            alt="${escapeHtml(item.title || 'Fasilitas')}"
+            class="w-full h-40 object-cover"
+          />
+          <div class="p-5 flex-1">
+            <h3 class="font-semibold text-base text-white">${escapeHtml(item.title || '')}</h3>
+            <p class="mt-2 text-xs text-white/75 leading-relaxed">${escapeHtml(item.desc || '')}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderAdminProgramsList() {
+      const list = document.getElementById('admin-programs-list');
+      if (!list) return;
+      const items = Array.isArray(siteData.programs) ? siteData.programs : [];
+      if (!items.length) {
+        list.innerHTML = '<p class="text-xs text-slate-500">Belum ada program.</p>';
+        return;
+      }
+      list.innerHTML = items.map((item) => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex items-start justify-between gap-3">
+          <div>
+            <p class="text-sm font-bold text-slate-900"><i class="fa-solid ${escapeHtml(item.icon || 'fa-star')} text-amber-600 mr-1.5"></i>${escapeHtml(item.title || '')}</p>
+            <p class="text-xs text-slate-600 mt-1">${escapeHtml(item.desc || '')}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-edit-program="${item.id}" class="text-xs text-slate-700 hover:bg-slate-200 px-2.5 py-1.5 rounded-lg font-semibold">Edit</button>
+            <button type="button" data-del-program="${item.id}" class="text-xs text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg font-semibold">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('[data-edit-program]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.getAttribute('data-edit-program'));
+          const item = siteData.programs.find((p) => Number(p.id) === id);
+          if (!item) return;
+          document.getElementById('program-edit-id').value = String(item.id);
+          document.getElementById('program-icon').value = item.icon || 'fa-star';
+          document.getElementById('program-title').value = item.title || '';
+          document.getElementById('program-desc').value = item.desc || '';
+          document.getElementById('program-form-title').textContent = 'Edit Program';
+          document.getElementById('program-cancel-edit').classList.remove('hidden');
+        });
+      });
+
+      list.querySelectorAll('[data-del-program]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.getAttribute('data-del-program'));
+          siteData.programs = siteData.programs.filter((p) => Number(p.id) !== id);
+          saveSiteData();
+          renderProgramsGrid();
+          renderAdminProgramsList();
+          showToast('Program dihapus.');
+        });
+      });
+    }
+
+    function renderAdminFacilitiesList() {
+      const list = document.getElementById('admin-facilities-list');
+      if (!list) return;
+      const items = Array.isArray(siteData.facilities) ? siteData.facilities : [];
+      if (!items.length) {
+        list.innerHTML = '<p class="text-xs text-slate-500 col-span-2">Belum ada fasilitas.</p>';
+        return;
+      }
+      list.innerHTML = items.map((item) => `
+        <div class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 bg-slate-50">
+          <img src="${escapeHtml(item.url)}" onerror="this.src='https://placehold.co/120x80/2A3826/F5C518?text=Foto'" alt="" class="w-16 h-12 rounded-lg object-cover shrink-0" />
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(item.title || '')}</p>
+            <p class="text-[11px] text-slate-500 truncate">${escapeHtml(item.desc || '')}</p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-edit-facility="${item.id}" class="text-xs text-slate-700 hover:bg-slate-200 px-2 py-1 rounded-lg font-semibold">Edit</button>
+            <button type="button" data-del-facility="${item.id}" class="text-xs text-red-600 hover:bg-red-50 px-2 py-1 rounded-lg font-semibold">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('[data-edit-facility]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.getAttribute('data-edit-facility'));
+          const item = siteData.facilities.find((f) => Number(f.id) === id);
+          if (!item) return;
+          document.getElementById('facility-edit-id').value = String(item.id);
+          document.getElementById('facility-title').value = item.title || '';
+          document.getElementById('facility-desc').value = item.desc || '';
+          document.getElementById('facility-url').value = item.url || '';
+          pendingFacilityUploadUrl = item.url || '';
+          document.getElementById('facility-form-title').textContent = 'Edit Fasilitas';
+          document.getElementById('facility-cancel-edit').classList.remove('hidden');
+        });
+      });
+
+      list.querySelectorAll('[data-del-facility]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.getAttribute('data-del-facility'));
+          siteData.facilities = siteData.facilities.filter((f) => Number(f.id) !== id);
+          saveSiteData();
+          renderFacilitiesGrid();
+          renderAdminFacilitiesList();
+          showToast('Fasilitas dihapus.');
+        });
+      });
+    }
+
+    function renderAdminActivitiesList() {
+      const list = document.getElementById('admin-activities-list');
+      if (!list) return;
+      const items = Array.isArray(siteData.news) ? siteData.news : [];
+      if (!items.length) {
+        list.innerHTML = '<p class="text-xs text-slate-500">Belum ada kegiatan/berita.</p>';
+        return;
+      }
+      list.innerHTML = items.map((item) => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex items-start justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold text-amber-700 uppercase">${escapeHtml(item.tag || 'Kegiatan')}</span>
+            <p class="text-sm font-bold text-slate-900">${escapeHtml(item.title || '')}</p>
+            <p class="text-xs text-slate-600 mt-1">${escapeHtml(item.desc || '')}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-edit-activity="${item.id}" class="text-xs text-slate-700 hover:bg-slate-200 px-2.5 py-1.5 rounded-lg font-semibold">Edit</button>
+            <button type="button" data-del-activity="${item.id}" class="text-xs text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg font-semibold">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('[data-edit-activity]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.getAttribute('data-edit-activity'));
+          const item = siteData.news.find((n) => Number(n.id) === id);
+          if (!item) return;
+          document.getElementById('activity-edit-id').value = String(item.id);
+          document.getElementById('activity-tag').value = item.tag || '';
+          document.getElementById('activity-title').value = item.title || '';
+          document.getElementById('activity-desc').value = item.desc || '';
+          document.getElementById('activity-form-title').textContent = 'Edit Kegiatan / Berita';
+          document.getElementById('activity-cancel-edit').classList.remove('hidden');
+        });
+      });
+
+      list.querySelectorAll('[data-del-activity]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.getAttribute('data-del-activity'));
+          siteData.news = siteData.news.filter((n) => Number(n.id) !== id);
+          saveSiteData();
+          renderNewsGrid();
+          renderAdminActivitiesList();
+          showToast('Kegiatan dihapus.');
+        });
+      });
+    }
+
+    function renderGalleryGrid() {
+      const grid = document.getElementById('gallery-grid');
+      if (!grid) return;
+      const items = Array.isArray(siteData.gallery) ? siteData.gallery : [];
+      if (!items.length) {
+        grid.innerHTML = '<p class="text-sm text-white/60 col-span-full">Belum ada foto galeri.</p>';
+        return;
+      }
+      grid.innerHTML = items.map((item, idx) => `
+        <figure class="rounded-2xl overflow-hidden border border-white/15 bg-army-900 group">
+          <img
+            src="${escapeHtml(item.url)}"
+            onerror="this.src='https://placehold.co/900x600/2A3826/F5C518?text=Galeri+${idx + 1}'"
+            alt="${escapeHtml(item.caption || 'Galeri Warga')}"
+            class="w-full h-56 object-cover group-hover:scale-105 transition duration-300"
+          />
+          <figcaption class="px-4 py-3 text-sm font-medium text-white/85">
+            ${escapeHtml(item.caption || 'Galeri Warga')}
+          </figcaption>
+        </figure>
+      `).join('');
+    }
+
+    function renderAdminGalleryList() {
+      const list = document.getElementById('admin-gallery-list');
+      if (!list) return;
+      const items = Array.isArray(siteData.gallery) ? siteData.gallery : [];
+      if (!items.length) {
+        list.innerHTML = '<p class="text-xs text-slate-500 col-span-2">Belum ada foto di galeri.</p>';
+        return;
+      }
+      list.innerHTML = items.map((item) => `
+        <div class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 bg-slate-50">
+          <img src="${escapeHtml(item.url)}" onerror="this.src='https://placehold.co/120x80/2A3826/F5C518?text=Foto'" alt="" class="w-16 h-12 rounded-lg object-cover shrink-0" />
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(item.caption || 'Galeri Warga')}</p>
+          </div>
+          <button type="button" data-del-gallery="${item.id}" class="text-xs text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg font-semibold shrink-0">Hapus</button>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('[data-del-gallery]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.getAttribute('data-del-gallery'));
+          siteData.gallery = siteData.gallery.filter((g) => Number(g.id) !== id);
+          saveSiteData();
+          renderGalleryGrid();
+          renderAdminGalleryList();
+          showToast('Foto galeri dihapus.');
+        });
+      });
+    }
+
+    function renderNewsGrid() {
+      const grid = document.getElementById('news-grid');
+      if (!grid) return;
+      const items = Array.isArray(siteData.news) ? siteData.news : [];
+      if (!items.length) {
+        grid.innerHTML = '<p class="text-sm text-white/60 col-span-full">Belum ada berita atau kegiatan.</p>';
+        return;
+      }
+      grid.innerHTML = items.map((item) => `
+        <article class="p-6 rounded-2xl bg-army-950/75 border border-white/15">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold bg-army-900 border border-gold/30 px-2.5 py-1 rounded-full">
+            ${escapeHtml(item.tag || 'Kegiatan')}
+          </span>
+          <h3 class="mt-3 text-lg font-bold text-white">${escapeHtml(item.title || '')}</h3>
+          <p class="mt-2 text-sm text-white/75 leading-relaxed">${escapeHtml(item.desc || '')}</p>
+        </article>
+      `).join('');
+    }
+
+    function renderSiteContent() {
+      const hero1 = document.getElementById('hero-title-line1');
+      const heroHi = document.getElementById('hero-title-highlight');
+      const heroSub = document.getElementById('hero-subtitle');
+      const heroImg = document.getElementById('hero-bg-image');
+      const aboutTitle = document.getElementById('about-title');
+      const aboutDesc = document.getElementById('about-desc');
+
+      if (hero1 && siteData.heroTitleLine1) hero1.textContent = siteData.heroTitleLine1;
+      if (heroHi && siteData.heroTitleHighlight) heroHi.textContent = siteData.heroTitleHighlight;
+      if (heroSub && siteData.heroSubtitle) heroSub.textContent = siteData.heroSubtitle;
+      if (heroImg && siteData.heroImage) heroImg.src = siteData.heroImage;
+      if (aboutTitle && siteData.aboutTitle) aboutTitle.textContent = siteData.aboutTitle;
+      if (aboutDesc && siteData.aboutDesc) aboutDesc.textContent = siteData.aboutDesc;
+
+      const cHeading = document.getElementById('contact-heading');
+      const cDesc = document.getElementById('contact-desc');
+      const cAddress = document.getElementById('contact-address');
+      const cEmail = document.getElementById('contact-email');
+      if (cHeading && siteData.contactHeading) cHeading.textContent = siteData.contactHeading;
+      if (cDesc && siteData.contactDesc) cDesc.textContent = siteData.contactDesc;
+      if (cAddress && siteData.contactAddress) cAddress.textContent = siteData.contactAddress;
+      if (cEmail && siteData.contactEmail) cEmail.textContent = siteData.contactEmail;
+
+      renderProgramsGrid();
+      renderFacilitiesGrid();
+      renderGalleryGrid();
+      renderNewsGrid();
+      renderMessagesList();
+    }
+
+    function renderMessagesList() {
+      const list = document.getElementById('admin-messages-list');
+      const badge = document.getElementById('messages-count-badge');
+      const msgs = Array.isArray(siteData?.messages) ? siteData.messages : [];
+
+      if (badge) {
+        badge.textContent = String(msgs.length);
+      }
+      if (!list) return;
+
+      if (!msgs.length) {
+        list.innerHTML = '<p class="text-xs text-slate-500">Belum ada pesan masuk dari warga.</p>';
+        return;
+      }
+
+      list.innerHTML = msgs.map((msg) => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="text-sm font-bold text-slate-900">${escapeHtml(msg.name || 'Warga')} <span class="text-xs font-normal text-slate-500">(${escapeHtml(msg.block || '-')})</span></p>
+              <p class="text-xs font-semibold text-amber-700">${escapeHtml(msg.subject || 'Aspirasi Warga')}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-[11px] text-slate-400">${escapeHtml(msg.date || '')}</span>
+              <button type="button" data-del-msg="${msg.id}" class="text-xs text-red-600 hover:bg-red-50 px-2 py-1 rounded-lg font-semibold">Hapus</button>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 whitespace-pre-line">${escapeHtml(msg.message || '')}</p>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('[data-del-msg]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.getAttribute('data-del-msg'));
+          siteData.messages = siteData.messages.filter((m) => Number(m.id) !== id);
+          saveSiteData();
+          renderMessagesList();
+          showToast('Pesan dihapus.');
+        });
+      });
+    }
+
+    // Year & mobile menu toggle
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    // Active nav highlight & single-section view switching
+    const siteHeader = document.getElementById('site-header');
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+    const allSectionIds = ['#beranda', '#tentang', '#program', '#fasilitas', '#galeri', '#berita', '#kontak'];
+
+    function setActiveNav(hash) {
+      const target = allSectionIds.includes(hash) ? hash : '#beranda';
+
+      navLinks.forEach((link) => {
+        const active = link.getAttribute('href') === target;
+        link.classList.toggle('text-white', active);
+        link.classList.toggle('border-gold', active);
+        link.classList.toggle('text-white/80', !active);
+        link.classList.toggle('border-transparent', !active);
+      });
+
+      if (mobileMenu) {
+        mobileMenu.querySelectorAll('a').forEach((a) => {
+          const active = a.getAttribute('href') === target;
+          a.classList.toggle('text-gold', active);
+          a.classList.toggle('font-semibold', active);
+          a.classList.toggle('text-white/80', !active);
+        });
+      }
+
+      allSectionIds.forEach((id) => {
+        const el = document.querySelector(id);
+        if (el) el.classList.toggle('hidden', id !== target);
+      });
+
+      if (siteHeader) {
+        const isHome = target === '#beranda';
+        siteHeader.classList.toggle('bg-transparent', isHome);
+        siteHeader.classList.toggle('bg-forest-950/95', !isHome);
+        siteHeader.classList.toggle('backdrop-blur-md', !isHome);
+      }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const hash = link.getAttribute('href');
+        if (allSectionIds.includes(hash)) {
+          e.preventDefault();
+          setActiveNav(hash);
+          if (mobileMenu) mobileMenu.classList.add('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    });
+
+    setActiveNav(window.location.hash || '#beranda');
+
+    // --- ADMIN LOGIN & PANEL EVENTS ---
+    const adminBtn = document.getElementById('admin-btn');
+    const loginModal = document.getElementById('admin-login-modal');
+    const panelModal = document.getElementById('admin-panel-modal');
+    const closeLoginBtn = document.getElementById('close-login-modal');
+    const closePanelBtn = document.getElementById('close-panel-modal');
+    const loginForm = document.getElementById('admin-login-form');
+    const loginError = document.getElementById('admin-login-error');
+    const logoutBtn = document.getElementById('admin-logout-btn');
+    const clearAllMsgsBtn = document.getElementById('clear-all-messages-btn');
+    const contentForm = document.getElementById('admin-content-form');
+
+    if (adminBtn) {
+      adminBtn.addEventListener('click', () => {
+        if (isAdminLoggedIn()) {
+          openAdminPanel();
+        } else if (loginModal) {
+          if (loginError) loginError.classList.add('hidden');
+          loginModal.classList.remove('hidden');
+          document.getElementById('admin-username')?.focus();
+        }
+      });
+    }
+
+    if (clearAllMsgsBtn) {
+      clearAllMsgsBtn.addEventListener('click', () => {
+        siteData.messages = [];
+        saveSiteData();
+        renderMessagesList();
+        showToast('Semua pesan telah dihapus.');
+      });
+    }
+
+    if (closeLoginBtn && loginModal) {
+      closeLoginBtn.addEventListener('click', () => loginModal.classList.add('hidden'));
+    }
+
+    if (closePanelBtn && panelModal) {
+      closePanelBtn.addEventListener('click', () => panelModal.classList.add('hidden'));
+    }
+
+    if (loginForm) {
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('admin-username')?.value?.trim() || '';
+        const p = document.getElementById('admin-password')?.value || '';
+        if (u === 'chalonkbasket86' && p === 'Farez2017') {
+          try { localStorage.setItem(AUTH_KEY, 'true'); } catch (_) {}
+          if (loginModal) loginModal.classList.add('hidden');
+          if (loginError) loginError.classList.add('hidden');
+          updateAdminLabel();
+          openAdminPanel();
+          showToast('Berhasil masuk ke Panel Admin.');
+        } else if (loginError) {
+          loginError.classList.remove('hidden');
+        }
+      });
+    }
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        try { localStorage.removeItem(AUTH_KEY); } catch (_) {}
+        if (panelModal) panelModal.classList.add('hidden');
+        updateAdminLabel();
+        showToast('Anda telah keluar dari Panel Admin.');
+      });
+    }
+
+    document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tab = btn.getAttribute('data-admin-tab');
+        document.querySelectorAll('.admin-tab-btn').forEach((b) => {
+          b.classList.remove('border-forest-950', 'text-forest-950');
+          b.classList.add('border-transparent', 'text-slate-500');
+        });
+        btn.classList.remove('border-transparent', 'text-slate-500');
+        btn.classList.add('border-forest-950', 'text-forest-950');
+
+        document.querySelectorAll('.admin-panel-tab').forEach((panelTab) => {
+          panelTab.classList.add('hidden');
+        });
+        const targetMap = {
+          messages: 'admin-tab-messages',
+          content: 'admin-content-form',
+          programs: 'admin-tab-programs',
+          facilities: 'admin-tab-facilities',
+          images: 'admin-tab-images',
+          activities: 'admin-tab-activities',
+          contact: 'admin-contact-form'
+        };
+        const target = document.getElementById(targetMap[tab]);
+        if (target) target.classList.remove('hidden');
+      });
+    });
+
+    // --- KELOLA PROGRAM ---
+    const programForm = document.getElementById('admin-program-form');
+    const cancelProgramBtn = document.getElementById('program-cancel-edit');
+    function resetProgramForm() {
+      if (!programForm) return;
+      programForm.reset();
+      document.getElementById('program-edit-id').value = '';
+      document.getElementById('program-form-title').textContent = 'Tambah / Edit Program';
+      if (cancelProgramBtn) cancelProgramBtn.classList.add('hidden');
+    }
+    if (cancelProgramBtn) cancelProgramBtn.addEventListener('click', resetProgramForm);
+    if (programForm) {
+      programForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('program-edit-id')?.value;
+        const icon = document.getElementById('program-icon')?.value?.trim() || 'fa-star';
+        const title = document.getElementById('program-title')?.value?.trim() || '';
+        const desc = document.getElementById('program-desc')?.value?.trim() || '';
+        if (!title || !desc) return;
+        if (editId) {
+          siteData.programs = siteData.programs.map((p) => (
+            String(p.id) === String(editId) ? { ...p, icon, title, desc } : p
+          ));
+          showToast('Program diperbarui.');
+        } else {
+          siteData.programs.push({ id: Date.now(), icon, title, desc });
+          showToast('Program ditambahkan.');
+        }
+        saveSiteData();
+        renderProgramsGrid();
+        renderAdminProgramsList();
+        resetProgramForm();
+      });
+    }
+
+    // --- KELOLA FASILITAS ---
+    const facilityForm = document.getElementById('admin-facility-form');
+    const cancelFacilityBtn = document.getElementById('facility-cancel-edit');
+    const uploadFacilityInput = document.getElementById('upload-facility-image');
+    function resetFacilityForm() {
+      if (!facilityForm) return;
+      facilityForm.reset();
+      document.getElementById('facility-edit-id').value = '';
+      pendingFacilityUploadUrl = '';
+      document.getElementById('facility-form-title').textContent = 'Tambah / Edit Fasilitas';
+      if (cancelFacilityBtn) cancelFacilityBtn.classList.add('hidden');
+    }
+    if (cancelFacilityBtn) cancelFacilityBtn.addEventListener('click', resetFacilityForm);
+    if (uploadFacilityInput) {
+      uploadFacilityInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result === 'string') {
+            pendingFacilityUploadUrl = reader.result;
+            const urlInput = document.getElementById('facility-url');
+            if (urlInput) urlInput.value = reader.result;
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    if (facilityForm) {
+      facilityForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('facility-edit-id')?.value;
+        const title = document.getElementById('facility-title')?.value?.trim() || '';
+        const desc = document.getElementById('facility-desc')?.value?.trim() || '';
+        const url = document.getElementById('facility-url')?.value?.trim() || pendingFacilityUploadUrl;
+        if (!title || !desc || !url) return;
+        if (editId) {
+          siteData.facilities = siteData.facilities.map((f) => (
+            String(f.id) === String(editId) ? { ...f, title, desc, url } : f
+          ));
+          showToast('Fasilitas diperbarui.');
+        } else {
+          siteData.facilities.push({ id: Date.now(), title, desc, url });
+          showToast('Fasilitas ditambahkan.');
+        }
+        saveSiteData();
+        renderFacilitiesGrid();
+        renderAdminFacilitiesList();
+        resetFacilityForm();
+      });
+    }
+
+    // --- KELOLA KONTAK ---
+    const adminContactForm = document.getElementById('admin-contact-form');
+    if (adminContactForm) {
+      adminContactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        siteData.contactHeading = document.getElementById('edit-contact-heading')?.value?.trim() || siteData.contactHeading;
+        siteData.contactDesc = document.getElementById('edit-contact-desc')?.value?.trim() || siteData.contactDesc;
+        siteData.contactAddress = document.getElementById('edit-contact-address')?.value?.trim() || siteData.contactAddress;
+        siteData.contactEmail = document.getElementById('edit-contact-email')?.value?.trim() || siteData.contactEmail;
+        saveSiteData();
+        renderSiteContent();
+        showToast('Informasi Kontak diperbarui.');
+      });
+    }
+
+    // --- KELOLA GAMBAR HERO & GALERI ---
+    const heroImgForm = document.getElementById('admin-hero-image-form');
+    const uploadHeroInput = document.getElementById('upload-hero-image');
+    if (uploadHeroInput) {
+      uploadHeroInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result === 'string') {
+            const urlInput = document.getElementById('edit-hero-image-url');
+            if (urlInput) urlInput.value = reader.result;
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    if (heroImgForm) {
+      heroImgForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const url = document.getElementById('edit-hero-image-url')?.value?.trim();
+        if (!url) return;
+        siteData.heroImage = url;
+        saveSiteData();
+        renderSiteContent();
+        showToast('Gambar Hero diperbarui.');
+      });
+    }
+
+    const uploadGalleryInput = document.getElementById('upload-gallery-image');
+    if (uploadGalleryInput) {
+      uploadGalleryInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result === 'string') {
+            pendingGalleryUploadUrl = reader.result;
+            const urlInput = document.getElementById('gallery-url-input');
+            if (urlInput) urlInput.value = reader.result;
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const galleryAddForm = document.getElementById('admin-gallery-add-form');
+    if (galleryAddForm) {
+      galleryAddForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const caption = document.getElementById('gallery-caption-input')?.value?.trim() || 'Galeri Warga';
+        const url = document.getElementById('gallery-url-input')?.value?.trim() || pendingGalleryUploadUrl;
+        if (!url) return;
+        siteData.gallery.unshift({ id: Date.now(), caption, url });
+        saveSiteData();
+        renderGalleryGrid();
+        renderAdminGalleryList();
+        galleryAddForm.reset();
+        pendingGalleryUploadUrl = '';
+        showToast('Foto ditambahkan ke Galeri.');
+      });
+    }
+
+    // --- KELOLA KEGIATAN / BERITA ---
+    const activityForm = document.getElementById('admin-activity-form');
+    const cancelEditBtn = document.getElementById('activity-cancel-edit');
+    function resetActivityForm() {
+      if (!activityForm) return;
+      activityForm.reset();
+      document.getElementById('activity-edit-id').value = '';
+      document.getElementById('activity-form-title').textContent = 'Tambah Kegiatan / Berita';
+      if (cancelEditBtn) cancelEditBtn.classList.add('hidden');
+    }
+    if (cancelEditBtn) {
+      cancelEditBtn.addEventListener('click', resetActivityForm);
+    }
+    if (activityForm) {
+      activityForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('activity-edit-id')?.value;
+        const tag = document.getElementById('activity-tag')?.value?.trim() || 'Kegiatan';
+        const title = document.getElementById('activity-title')?.value?.trim() || '';
+        const desc = document.getElementById('activity-desc')?.value?.trim() || '';
+        if (!title || !desc) return;
+
+        if (editId) {
+          siteData.news = siteData.news.map((n) => (
+            String(n.id) === String(editId) ? { ...n, tag, title, desc } : n
+          ));
+          showToast('Kegiatan diperbarui.');
+        } else {
+          siteData.news.unshift({ id: Date.now(), tag, title, desc });
+          showToast('Kegiatan ditambahkan.');
+        }
+
+        saveSiteData();
+        renderNewsGrid();
+        renderAdminActivitiesList();
+        resetActivityForm();
+      });
+    }
+
+    if (contentForm) {
+      contentForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        siteData.heroTitleLine1 = document.getElementById('edit-hero-line1')?.value?.trim() || siteData.heroTitleLine1;
+        siteData.heroTitleHighlight = document.getElementById('edit-hero-highlight')?.value?.trim() || siteData.heroTitleHighlight;
+        siteData.heroSubtitle = document.getElementById('edit-hero-subtitle')?.value?.trim() || siteData.heroSubtitle;
+        siteData.aboutTitle = document.getElementById('edit-about-title')?.value?.trim() || siteData.aboutTitle;
+        siteData.aboutDesc = document.getElementById('edit-about-desc')?.value?.trim() || siteData.aboutDesc;
+        saveSiteData();
+        renderSiteContent();
+        showToast('Perubahan tulisan disimpan.');
+      });
+    }
+
+    // --- FORM KONTAK KE MENU PENGELOLA PESAN (LOCALSTORAGE) ---
+    const contactForm = document.getElementById('contact-form');
+    const formSuccess = document.getElementById('form-success');
+    const formError = document.getElementById('form-error');
+
+    if (contactForm && formSuccess) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        try {
+          if (formError) formError.classList.add('hidden');
+
+          const nameVal = document.getElementById('contact-name')?.value?.trim() || '';
+          const blockVal = document.getElementById('contact-block')?.value?.trim() || '';
+          const subjectVal = document.getElementById('contact-subject')?.value?.trim() || '';
+          const messageVal = document.getElementById('contact-message')?.value?.trim() || '';
+
+          if (!nameVal || !messageVal) {
+            if (formError) {
+              formError.textContent = 'Nama dan isi pesan wajib diisi.';
+              formError.classList.remove('hidden');
+            }
+            return;
+          }
+
+          if (!siteData || typeof siteData !== 'object') {
+            siteData = cloneData(defaultData);
+          }
+          if (!Array.isArray(siteData.messages)) {
+            siteData.messages = [];
+          }
+
+          siteData.messages.unshift({
+            id: Date.now(),
+            name: nameVal,
+            block: blockVal || '-',
+            subject: subjectVal || 'Aspirasi Warga',
+            message: messageVal,
+            date: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
+          });
+
+          saveSiteData();
+          renderMessagesList();
+
+          formSuccess.classList.remove('hidden');
+          showToast('Pesan masuk ke menu pengelola pesan!');
+          contactForm.reset();
+
+          setTimeout(() => {
+            formSuccess.classList.add('hidden');
+          }, 5000);
+        } catch (err) {
+          console.error('Error simpan pesan:', err);
+          if (formError) {
+            formError.textContent = 'Gagal menyimpan pesan. Silakan coba lagi.';
+            formError.classList.remove('hidden');
+          }
+        }
+      });
+    }
+
+    // Inisialisasi
+    updateAdminLabel();
+    renderSiteContent();
+  </script>
+</body>
+</html>
